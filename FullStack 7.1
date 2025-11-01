@@ -1,0 +1,53 @@
+// ================================================
+// React + Express Connection Simulation
+// ================================================
+
+// Simulated backend API
+const backendAPI = {
+  getProducts: () => {
+    return [
+      { id: 1, name: "Laptop", price: 55000 },
+      { id: 2, name: "Smartphone", price: 25000 },
+      { id: 3, name: "Headphones", price: 3500 },
+      { id: 4, name: "Smartwatch", price: 8000 },
+    ];
+  },
+};
+
+// Simulated frontend component using "Axios-like" behavior
+async function fetchProducts() {
+  console.log("🌀 Fetching product data from backend...");
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      try {
+        const products = backendAPI.getProducts();
+        resolve(products);
+      } catch (err) {
+        reject("❌ Failed to fetch products");
+      }
+    }, 1000);
+  });
+}
+
+// React-like render function
+function renderUI(products) {
+  console.log("\n🛍 Product Catalog (Frontend View):");
+  products.forEach((p) =>
+    console.log(`📦 ${p.name} — 💰 ₹${p.price}`)
+  );
+  console.log("\n✅ Data successfully displayed on frontend!");
+}
+
+// Main simulation
+(async function simulateReactExpressFlow() {
+  console.log("=======================================");
+  console.log(" Simulating React Frontend + Express API");
+  console.log("=======================================");
+
+  try {
+    const products = await fetchProducts();
+    renderUI(products);
+  } catch (error) {
+    console.log(error);
+  }
+})();
